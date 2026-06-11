@@ -58,13 +58,13 @@ public class DataLoader implements CommandLineRunner {
                 new Bicicleta("Cannondale", "Trail 8", "Verde", 29, "SN-002", maria));
 
         // ----- Servicos do catalogo -----
-        Servico revisao = servicoRepository.save(
+        // "Revisao completa" fica so no catalogo; "freio" e "pneu" entram na ordem de exemplo abaixo.
+        servicoRepository.save(
                 new Servico("Revisao completa", "Revisao geral da bicicleta", new BigDecimal("150.00")));
         Servico freio = servicoRepository.save(
                 new Servico("Ajuste de freio", "Regulagem e teste dos freios", new BigDecimal("40.00")));
         Servico pneu = servicoRepository.save(
                 new Servico("Troca de pneu", "Substituicao de pneu/camara", new BigDecimal("60.00")));
-        // 'revisao' fica disponivel no catalogo para uso futuro nas ordens.
 
         // ----- Ordem de servico de exemplo (N -> N com Servico) -----
         OrdemServico ordem = new OrdemServico();
